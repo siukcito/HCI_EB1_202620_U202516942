@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conecta Pay | Rastreo Inteligente de Depósitos</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Navegación Global (Arquitectura de información clara) -->
+  <header class="navbar" role="banner">
+    <div class="nav-brand">
+      <span class="logo-badge" aria-hidden="true">CP</span>
+      <div>
+        <h1>Conecta Pay</h1>
+        <small>Banca Inteligente &amp; Accesible</small>
+      </div>
+    </div>
+    <nav aria-label="Navegación de segmentos">
+      <ul class="nav-links">
+        <li><a href="index.html" class="active" aria-current="page">1. Origen Depósitos</a></li>
+        <li><a href="segmento2.html">2. Historial Guiado</a></li>
+        <li><a href="segmento3.html">3. Pagos por Voz</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Encabezado de Contexto y Resumen -->
+    <section class="hero-card">
+      <div>
+        <span class="badge-segment">Segmento 1 · Jóvenes &amp; Freelancers</span>
+        <h2>¿De dónde llegó tu dinero?</h2>
+        <p>Nuestra IA rastrea remitentes, plataformas y conceptos ocultos para que identifiques cada ingreso al instante.</p>
+      </div>
+      <div class="balance-box" aria-label="Saldo disponible">
+        <span>Saldo Disponible</span>
+        <strong>S/ 2,480.50</strong>
+        <small class="status-ok">+S/ 620.00 identificados hoy</small>
+      </div>
+    </section>
+
+    <!-- Módulo IA: Detector de Remitentes Desconocidos -->
+    <section class="ai-panel" aria-labelledby="ai-s1-title">
+      <div class="ai-header">
+        <span class="ai-chip">IA Rastreadora Activa</span>
+        <h3 id="ai-s1-title">Análisis de Remitentes y Alertas</h3>
+      </div>
+      <div class="alert-amber" role="alert">
+        <strong>Alerta de Verificación (10% Ámbar):</strong> Recibiste <b>S/ 350.00</b> desde <code>BCP-TRANSF-9921</code> sin referencia visible. La IA sugiere que corresponde a <em>"Diseño Logo - Cliente Valeria M."</em> por coincidencia de monto y fecha.
+        <button type="button" class="btn-amber-sm" id="btnConfirmOrigin">Confirmar etiqueta</button>
+      </div>
+    </section>
+
+    <!-- Clasificación Múltiple (Principio HCI: Filtrado por origen, etiqueta y estado) -->
+    <section class="card" aria-labelledby="filter-title">
+      <div class="section-header">
+        <h3 id="filter-title">Depósitos Recibidos</h3>
+        <div class="filter-group" role="group" aria-label="Clasificación múltiple de depósitos">
+          <button type="button" class="filter-btn active" data-filter="todos">Todos (4)</button>
+          <button type="button" class="filter-btn" data-filter="freelance">Freelance / Apps</button>
+          <button type="button" class="filter-btn" data-filter="amigos">Amigos / Split</button>
+          <button type="button" class="filter-btn" data-filter="revisar">Por Revisar</button>
+        </div>
+      </div>
+
+      <!-- Lista con Revelación Progresiva (Principio HCI) -->
+      <div class="deposit-list" id="depositList">
+        <!-- Ítem 1 -->
+        <article class="deposit-item" data-category="revisar">
+          <div class="deposit-main">
+            <div class="deposit-info">
+              <span class="tag-amber">Requiere verificación</span>
+              <h4>Transferencia Interbancaria #9921</h4>
+              <p class="meta">Hoy, 11:20 AM · Banco de Crédito</p>
+            </div>
+            <div class="deposit-amount">
+              <strong>+ S/ 350.00</strong>
+              <button type="button" class="btn-toggle-detail" aria-expanded="false" aria-controls="det-1">
+                Ver rastreo IA ▾
+              </button>
+            </div>
+          </div>
+          <!-- Revelación progresiva -->
+          <div id="det-1" class="progressive-panel" hidden>
+            <p><strong>Origen detectado por IA:</strong> Cuenta vinculada a contactos frecuentes (Valeria Morales). Posible pago de proyecto compartido.</p>
+            <p><strong>Código de operación:</strong> OP-2026-88412-PE</p>
+          </div>
+        </article>
+
+        <!-- Ítem 2 -->
+        <article class="deposit-item" data-category="freelance">
+          <div class="deposit-main">
+            <div class="deposit-info">
+              <span class="tag-navy">Plataforma Digital</span>
+              <h4>PayPal / Retiro Freelance</h4>
+              <p class="meta">Ayer, 06:45 PM · Pasarela Internacional</p>
+            </div>
+            <div class="deposit-amount">
+              <strong>+ S/ 270.00</strong>
+              <button type="button" class="btn-toggle-detail" aria-expanded="false" aria-controls="det-2">
+                Ver rastreo IA ▾
+              </button>
+            </div>
+          </div>
+          <div id="det-2" class="progressive-panel" hidden>
+            <p><strong>Origen detectado por IA:</strong> Liquidación automática de factura #F-104 (Servicios Digitales).</p>
+            <p><strong>Tipo de cambio aplicado:</strong> 1 USD = 3.75 PEN (Sin comisión oculta).</p>
+          </div>
+        </article>
+
+        <!-- Ítem 3 -->
+        <article class="deposit-item" data-category="amigos">
+          <div class="deposit-main">
+            <div class="deposit-info">
+              <span class="tag-navy">Pago Rápido QR</span>
+              <h4>Carlos Mendoza (División Cena)</h4>
+              <p class="meta">10 Dic, 10:15 PM · Billetera Móvil</p>
+            </div>
+            <div class="deposit-amount">
+              <strong>+ S/ 48.50</strong>
+              <button type="button" class="btn-toggle-detail" aria-expanded="false" aria-controls="det-3">
+                Ver rastreo IA ▾
+              </button>
+            </div>
+          </div>
+          <div id="det-3" class="progressive-panel" hidden>
+            <p><strong>Origen detectado por IA:</strong> Coincide con tu gasto en "Pizzería La Roma" realizado 15 minutos antes.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Conecta Pay © 2026 · Diseño centrado en las personas (HCI) · Regla 60-30-10</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

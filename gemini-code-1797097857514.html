@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conecta Pay | Historial Claro y Guiado</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="navbar" role="banner">
+    <div class="nav-brand">
+      <span class="logo-badge" aria-hidden="true">CP</span>
+      <div>
+        <h1>Conecta Pay</h1>
+        <small>Banca Inteligente &amp; Accesible</small>
+      </div>
+    </div>
+    <nav aria-label="Navegación de segmentos">
+      <ul class="nav-links">
+        <li><a href="index.html">1. Origen Depósitos</a></li>
+        <li><a href="segmento2.html" class="active" aria-current="page">2. Historial Guiado</a></li>
+        <li><a href="segmento3.html">3. Pagos por Voz</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container inclusive-mode">
+    <!-- Diseño Inclusivo: Controles de accesibilidad visual y lenguaje sencillo -->
+    <section class="hero-card">
+      <div>
+        <span class="badge-segment">Segmento 2 · Lectura Fácil &amp; Guía Paso a Paso</span>
+        <h2>¿Cuándo y qué pasó con tu dinero?</h2>
+        <p>Sin palabras complicadas. Te explicamos exactamente el día, la hora y el motivo de cada movimiento.</p>
+      </div>
+      <div class="accessibility-controls" aria-label="Opciones de lectura inclusiva">
+        <button type="button" class="btn-navy" id="btnIncreaseText">Aumentar tamaño de letra (A+)</button>
+        <button type="button" class="btn-outline" id="btnReadSummary">Escuchar resumen en voz alta</button>
+      </div>
+    </section>
+
+    <!-- Asistente IA Explicador en Lenguaje Cotidiano -->
+    <section class="ai-panel" aria-labelledby="ai-s2-title">
+      <div class="ai-header">
+        <span class="ai-chip">Asistente IA Explicador</span>
+        <h3 id="ai-s2-title">Pregúntale en palabras simples cuándo ocurrió algo</h3>
+      </div>
+      <div class="simple-qa">
+        <p class="qa-prompt">Consultas rápidas con un toque:</p>
+        <div class="qa-buttons">
+          <button type="button" class="btn-chip" data-answer="Tu último pago de luz (S/ 85.00) se realizó el Viernes 11 de Diciembre a las 09:15 de la mañana. Ya está pagado y no tienes deudas.">
+            ¿Cuándo pagué la luz?
+          </button>
+          <button type="button" class="btn-chip" data-answer="Tu pensión o depósito mensual ingresó el Miércoles 09 de Diciembre a las 08:00 de la mañana. Tienes S/ 1,420.00 disponibles.">
+            ¿Ya llegó mi depósito del mes?
+          </button>
+          <button type="button" class="btn-chip" data-answer="No se ha hecho ningún cobro hoy Sábado 12 de Diciembre. Tu dinero está intacto.">
+            ¿Se cobró algo hoy?
+          </button>
+        </div>
+        <div id="aiPlainAnswer" class="plain-answer-box" role="status" aria-live="polite">
+          Toca cualquiera de los botones de arriba y te explicaré cuándo se hizo la operación.
+        </div>
+      </div>
+    </section>
+
+    <!-- Línea de Tiempo Cronológica con Revelación Progresiva y Alerta Ámbar -->
+    <section class="card" aria-labelledby="timeline-title">
+      <h3 id="timeline-title">Línea de Tiempo de tus Movimientos</h3>
+      <p class="subtitle">Ordenados desde el más reciente hasta el más antiguo.</p>
+
+      <div class="timeline-list">
+        <!-- Alerta importante en Ámbar (10%) -->
+        <div class="timeline-card highlight-amber">
+          <div class="time-stamp">
+            <span class="day-badge">AYER · Viernes 11 Dic</span>
+            <span class="hour-badge">09:15 AM</span>
+          </div>
+          <div class="time-content">
+            <h4>Pagaste tu recibo de Luz</h4>
+            <p class="plain-desc">Se descontaron <strong>S/ 85.00</strong> de tu cuenta automáticamente.</p>
+            <button type="button" class="btn-toggle-detail" aria-expanded="false" aria-controls="s2-det-1">
+              Ver comprobante simple ▾
+            </button>
+            <div id="s2-det-1" class="progressive-panel" hidden>
+              <p><strong>¿Por qué se cobró?</strong> Porque activaste el pago automático del servicio de electricidad.</p>
+              <p><strong>Estado:</strong> Pagado con éxito. No necesitas ir al banco.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Movimiento 2 -->
+        <div class="timeline-card">
+          <div class="time-stamp">
+            <span class="day-badge">MIÉRCOLES 09 Dic</span>
+            <span class="hour-badge">08:02 AM</span>
+          </div>
+          <div class="time-content">
+            <h4>Recibiste dinero en tu cuenta</h4>
+            <p class="plain-desc">Ingresaron <strong>S/ 1,505.00</strong> a tu favor.</p>
+            <button type="button" class="btn-toggle-detail" aria-expanded="false" aria-controls="s2-det-2">
+              Ver comprobante simple ▾
+            </button>
+            <div id="s2-det-2" class="progressive-panel" hidden>
+              <p><strong>¿Quién envió el dinero?</strong> Depósito mensual registrado a tu nombre.</p>
+              <p><strong>Saldo después del ingreso:</strong> S/ 1,505.00.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Conecta Pay © 2026 · Interfaz Inclusiva y Comprensible</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
